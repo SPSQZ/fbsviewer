@@ -770,6 +770,23 @@ async function collectFromDirectoryHandle(dirHandle, prefix = '') {
 }
 
 async function openFolderDialog() {
+  if (state.hasDesktopApi) {
+    try {
+      const res = await fetch('/api/pick-folder', { method: 'POST' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.cancelled) return;
+        if (data.files && data.files.length > 0) {
+          applyVirtualFolderPayload(data);
+        } else {
+          showToast('No .fbx files found in that folder.', true);
+        }
+        return;
+      }
+    } catch {
+      // Fallback below
+    }
+  }
   if (window.showDirectoryPicker) {
     try {
       const dirHandle = await window.showDirectoryPicker();
@@ -1085,7 +1102,10 @@ if (window.chrome?.webview) {
   fetch('/api/init')
     .then((res) => (res.ok ? res.json() : null))
     .then((msg) => {
-      if (msg) applyVirtualFolderPayload(msg);
+      if (msg) {
+        state.hasDesktopApi = true;
+        applyVirtualFolderPayload(msg);
+      }
       const evtSource = new EventSource('/api/events');
       evtSource.addEventListener('open', (e) => {
         try {
