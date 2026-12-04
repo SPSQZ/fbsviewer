@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FBX Animation Viewer — Fast Batch &amp; Folder Preview</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">FBX</span>
+        <div>
+          <h1>FBX Animation Viewer</h1>
+          <p class="subtitle">Zero-import instant mesh &amp; animation batch inspector</p>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="btnOpenFolder" class="btn btn-primary" title="Load an entire folder of .fbx files">
+          <span>Open Folder</span>
+        </button>
+        <button id="btnOpenFiles" class="btn" title="Select one or more .fbx files">
+          <span>Add Files</span>
+        </button>
+        <button id="btnPinCharacter" class="btn btn-accent" title="Optional: pin a character mesh .fbx to preview animation-only .fbx files on it">
+          <span id="pinCharacterLabel">Pin Base Character</span>
+        </button>
+        <button id="btnClearCharacter" class="btn btn-icon hidden" title="Unpin base character mesh">✕</button>
+      </div>
+
+      <!-- Hidden file inputs for universal browser & file:// support -->
+      <input id="inputFolder" type="file" webkitdirectory directory multiple accept=".fbx" hidden />
+      <input id="inputFiles" type="file" multiple accept=".fbx" hidden />
+      <input id="inputCharacter" type="file" accept=".fbx" hidden />
+    </header>
+
+    <!-- Main Split Layout -->
+    <div class="workspace">
+      <!-- Left Sidebar: Playlist -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <h2>Files <span id="fileCount" class="pill">0</span></h2>
+            <div class="nav-pair">
+              <button id="btnPrevFile" class="btn btn-sm" title="Previous file (← or ↑)" disabled>◀</button>
+              <button id="btnNextFile" class="btn btn-sm" title="Next file (→ or ↓)" disabled>▶</button>
+            </div>
+          </div>
+          <input id="searchInput" type="search" placeholder="Filter .fbx files..." disabled />
+        </div>
+
+        <ul id="fileList" class="file-list">
+          <li class="empty-hint">
+            Drop a folder or `.fbx` files anywhere, or click <strong>Open Folder</strong>.<br /><br />
+            Use <kbd>←</kbd> / <kbd>→</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd> to flip through files instantly.
+          </li>
+        </ul>
+
+        <!-- Inspector Panel -->
+        <div class="inspector">
+          <h3>Inspector</h3>
+          <dl id="inspectorStats" class="stats-grid">
+            <dt>File</dt><dd id="statName">—</dd>
+            <dt>Meshes</dt><dd id="statMeshes">—</dd>
+            <dt>Bones</dt><dd id="statBones">—</dd>
+            <dt>Triangles</dt><dd id="statTris">—</dd>
+            <dt>Clips</dt><dd id="statClips">—</dd>
+            <dt>Duration</dt><dd id="statDuration">—</dd>
+          </dl>
+        </div>
+      </aside>
+
+      <!-- Center Viewport -->
+      <main id="viewportWrap" class="viewport-wrap">
+        <canvas id="viewport"></canvas>
+
+        <!-- Drop Overlay -->
+        <div id="dropOverlay" class="drop-overlay">
+          <div class="drop-card">
+            <div class="drop-icon">🎬</div>
+            <h2>Drop .fbx Files or Folders Here</h2>
+            <p>Instant full animation playback — no Unreal or Blender import wait</p>
+            <div class="drop-buttons">
+              <button id="btnDropFolder" class="btn btn-primary">Open Folder</button>
+              <button id="btnDropFiles" class="btn">Select .fbx Files</button>
+            </div>
+            <p class="shortcuts-note">
+              Keys: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd><kbd>→</kbd> Prev/Next File · <kbd>F</kbd> Frame · <kbd>S</kbd> Skeleton · <kbd>W</kbd> Wireframe
+            </p>
+          </div>
+        </div>
+
+        <!-- Loading / Error Toast -->
+        <div id="statusToast" class="status-toast hidden"></div>
+
+        <!-- Top-right Viewport Quick Toggles -->
+        <div class="viewport-hud">
+          <button id="btnSkeleton" class="hud-btn" title="Toggle Skeleton (S)">Skeleton</button>
+          <button id="btnWireframe" class="hud-btn" title="Toggle Wireframe (W)">Wireframe</button>
+          <button id="btnClay" class="hud-btn" title="Toggle Clay Shader (C)">Clay</button>
+          <button id="btnGrid" class="hud-btn active" title="Toggle Grid (G)">Grid</button>
+          <button id="btnLockCam" class="hud-btn" title="Keep camera angle when switching files">Lock Cam</button>
+          <button id="btnFrame" class="hud-btn" title="Frame Model (F)">Frame</button>
+          <select id="bgSelect" class="hud-select" title="Viewport Background">
+            <option value="dark">Studio Dark</option>
+            <option value="slate">Slate</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+
+        <!-- Bottom Animation Timeline Bar -->
+        <div class="timeline-bar">
+          <button id="btnPlayPause" class="btn btn-sm btn-primary" disabled title="Play / Pause (Space)">▶</button>
+          <button id="btnRestart" class="btn btn-sm" disabled title="Restart Clip">⏮</button>
+
+          <select id="clipSelect" class="clip-select" disabled title="Select Animation Clip">
+            <option>No animations</option>
+          </select>
+
+          <input id="scrubber" type="range" min="0" max="1" step="0.001" value="0" disabled />
+
+          <span id="timeDisplay" class="time-display">0.00s / 0.00s</span>
+
+          <select id="speedSelect" class="speed-select" title="Playback Speed">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+
+          <label class="loop-toggle" title="Loop animation">
+            <input id="chkLoop" type="checkbox" checked />
+            <span>Loop</span>
+          </label>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Built bundle (works both over http://localhost and file://) -->
+  <script src="./dist/viewer.bundle.js"></script>
+</body>
+</html>

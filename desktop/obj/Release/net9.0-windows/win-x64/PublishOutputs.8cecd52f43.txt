@@ -1,0 +1,8 @@
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\FBXViewer.exe
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\web\index.html
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\web\src\styles.css
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\web\dist\viewer.bundle.js
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\FBXViewer.dll
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\FBXViewer.deps.json
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\FBXViewer.runtimeconfig.json
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\app\FBXViewer.pdb

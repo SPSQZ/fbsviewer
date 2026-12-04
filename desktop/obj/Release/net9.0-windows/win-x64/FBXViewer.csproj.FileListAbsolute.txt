@@ -1,0 +1,17 @@
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\web\index.html
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\web\src\styles.css
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\web\dist\viewer.bundle.js
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\FBXViewer.exe
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\FBXViewer.deps.json
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\FBXViewer.runtimeconfig.json
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\FBXViewer.dll
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\bin\Release\net9.0-windows\win-x64\FBXViewer.pdb
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.AssemblyInfoInputs.cache
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.AssemblyInfo.cs
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.csproj.CoreCompileInputs.cache
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.dll
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\refint\FBXViewer.dll
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.pdb
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\FBXViewer.genruntimeconfig.cache
+C:\Users\shara\OneDrive\Documents\Unreal Projects\fbsviewer\desktop\obj\Release\net9.0-windows\win-x64\ref\FBXViewer.dll
